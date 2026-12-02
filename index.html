@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doteyeso — 96 builds, 18 domains, one operator</title>
+<meta name="description" content="Independent build studio. Hardware, silicon, agents, CAD, legacy data, games, web — one operator, fixed price, 1–2 weeks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#06070a;--ink:#efece5;--mute:#8b959f;--dim:#4e5862;
+  --line:#1a2128;--line2:#2b3742;
+  --amp:#ffb000;--amp2:#b57f00;--grn:#63d0a2;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --disp:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(180deg,#06070a 0%,#06070a 58%,rgba(6,7,10,.72) 80%,rgba(6,7,10,0) 100%);height:70px;display:flex;align-items:center}
+nav .wrap{display:flex;align-items:center;gap:18px;width:100%}
+.brand{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+.brand b{color:var(--amp)}
+nav .sp{flex:1}
+nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--amp);border-bottom-color:var(--amp)}
+nav a.cta{color:var(--amp);border-bottom-color:var(--amp2)}
+
+/* ---------- pinned wall ---------- */
+#pinWrap{height:260vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#field{position:absolute;inset:0}
+.tile{
+  position:absolute;top:0;left:0;will-change:transform,opacity;
+  border:1px solid var(--line2);background:#0b0e12;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:5px 6px;overflow:hidden;cursor:default;
+  transition:border-color .25s,background .25s;
+}
+.tile b{font-family:var(--mono);font-size:9.5px;font-weight:500;color:#dcd6cb;line-height:1.2;letter-spacing:-.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.tile i{font-family:var(--mono);font-size:8px;letter-spacing:.13em;color:var(--dim);font-style:normal;text-transform:uppercase}
+.tile.wild{border-color:rgba(255,176,0,.45);background:#14100a}
+.tile.wild b{color:var(--amp)}
+.tile:hover{border-color:var(--amp);background:#191307;z-index:5}
+.tile:hover b{color:#fff}
+
+#overlay{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;z-index:10}
+#overlay::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 46% at 24% 50%,rgba(6,7,10,.985) 0%,rgba(6,7,10,.94) 46%,rgba(6,7,10,.45) 74%,transparent 100%)}
+#overlay .wrap{position:relative;width:100%}
+.kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amp);margin:0 0 20px;display:flex;align-items:center;gap:9px}
+.kick::before{content:"";width:7px;height:7px;background:var(--amp);border-radius:50%;animation:blip 1.9s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(38px,6.6vw,84px);line-height:.92;letter-spacing:-.04em;font-weight:700;margin:0 0 24px;max-width:14ch}
+h1 em{font-style:normal;color:var(--amp)}
+.sub{font-size:clamp(16px,1.9vw,19.5px);color:#b3bcc4;max-width:44ch;margin:0 0 26px}
+.sub b{color:var(--ink);font-weight:600}
+.ctaRow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;pointer-events:auto}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;
+  color:#08090b;background:var(--amp);padding:13px 22px;border:1px solid var(--amp);transition:background .2s,color .2s}
+.btn:hover{background:#ffc233}
+.btn.ghost{background:transparent;color:var(--amp);border-color:var(--amp2)}
+.btn.ghost:hover{background:rgba(255,176,0,.1);color:#fff}
+.pricetag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.pricetag b{color:var(--ink)}
+
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--grn)}
+.proof span{position:relative;padding-left:14px}
+.proof span::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;background:var(--grn);opacity:.8}
+#caption{position:absolute;left:0;right:0;bottom:26px;z-index:11;opacity:0;transition:opacity .4s}
+#caption .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+#caption b{color:var(--amp);font-weight:500}
+
+/* ---------- offer ---------- */
+section{padding:84px 0 0}
+.sechead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line2);padding-bottom:10px;margin-bottom:0}
+.sechead .n{font-family:var(--mono);font-size:10.5px;color:var(--amp)}
+.sechead h2{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin:0}
+.sechead .sp{flex:1}
+.sechead .note{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+.offer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;padding:34px 0 0}
+.offer h3{font-size:clamp(24px,3.3vw,38px);line-height:1.08;letter-spacing:-.032em;margin:0 0 16px;max-width:16ch}
+.offer p{color:var(--mute);font-size:15.5px;margin:0 0 12px;max-width:46ch}
+.offer p b{color:var(--ink);font-weight:600}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step b{font-family:var(--mono);font-size:10px;color:var(--amp)}
+.step span{font-size:14.5px;color:var(--mute)}
+.step span b{font-family:var(--disp);font-size:14.5px;color:var(--ink);font-weight:600}
+
+.contact{margin:80px 0 0;border:1px solid var(--line2);background:#0a0d11;padding:42px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:34px}
+.contact h2{font-size:clamp(26px,3.5vw,40px);letter-spacing:-.036em;margin:0 0 12px;line-height:1.02}
+.contact p{margin:0;color:var(--mute);max-width:44ch;font-size:15px}
+.contact a.mail{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:16px;color:var(--amp);text-decoration:none;border-bottom:1px solid var(--amp2);padding-bottom:5px}
+.contact a.mail:hover{color:#fff;border-bottom-color:var(--amp)}
+.terms{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.terms div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dotted var(--line2);padding:8px 0}
+.terms b{color:var(--ink)}
+
+footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line2)}
+footer a:hover{color:var(--amp)}
+
+@media(max-width:880px){
+  .offer{grid-template-columns:minmax(0,1fr);gap:26px}
+  .contact{grid-template-columns:minmax(0,1fr);padding:28px 22px}
+  #pinWrap{height:220vh}
+}
+@media (prefers-reduced-motion: reduce){ .kick::before{animation:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">DOTEYESO<b>·</b>STUDIO</span>
+  <span class="sp"></span>
+  <a href="#offer">What you get</a>
+  <a class="cta" href="#contact">Send a spec</a>
+</div></nav>
+
+<div id="pinWrap">
+  <div id="stage">
+    <div id="field"></div>
+    <div id="overlay"><div class="wrap">
+      <p class="kick">Full time · available now · 96 builds shipped</p>
+      <h1>I build the thing you <em>can't staff</em>.</h1>
+      <p class="sub">One operator, no handoffs, no agency between you and the work. <b>Eighteen domains</b> — every tile behind this text is something that already exists.</p>
+      <p class="proof"><span>Linux on a retail PS4</span><span>+13.36% on an abandoned GPU</span><span>60 cores on a die that schedules 56</span></p>
+      <div class="ctaRow">
+        <a class="btn" href="mailto:doteyeso@gmail.com">Send a spec</a>
+        <a class="btn ghost" href="#offer">What it costs</a>
+        <span class="pricetag">fixed price · <b>$750–$2,500</b> · 1–2 weeks</span>
+      </div>
+    </div></div>
+    <div id="caption"><div class="wrap">
+      <span>The wall — <b>96 builds</b>, curated by capability · <b style="color:var(--amp)">amber = the odd ones</b></span>
+      <span>scroll on</span>
+    </div></div>
+  </div>
+</div>
+
+<section id="offer"><div class="wrap">
+  <div class="sechead"><span class="n">01</span><h2>What you're buying</h2><span class="sp"></span><span class="note">Two sentences, then the price</span></div>
+  <div class="offer">
+    <div>
+      <h3>Send me the job nobody on your team wants.</h3>
+      <p>The orphaned repo. The card the vendor dropped. The integration that has no vendor. The prototype that needs to be real by Friday. <b>If it has a spec — or a mess that should have been a spec — it's in scope.</b></p>
+      <p>You get a yes or a no with a price and a date, inside one day. If it's no, you've lost a day.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><span><b>You send the spec.</b> A paragraph and a repo link is enough.</span></div>
+      <div class="step"><b>2</b><span><b>I answer in a day.</b> Yes or no, fixed price, delivery date.</span></div>
+      <div class="step"><b>3</b><span><b>It ships in 1–2 weeks.</b> Measured, with the number that proves it.</span></div>
+      <div class="step"><b>4</b><span><b>If I'm wrong about the estimate,</b> the price doesn't move.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="contact" id="contact">
+    <div>
+      <h2>Send the spec.</h2>
+      <p>Describe the system, the device, or the job somebody already told you was impossible. Full time, no day job, no queue. Contracts and invoices carry the legal entity — the work speaks first.</p>
+      <a class="mail" href="mailto:doteyeso@gmail.com">doteyeso@gmail.com</a>
+      <p style="margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.06em">— Brad A. · operator</p>
+    </div>
+    <div class="terms">
+      <div><span>Scope</span><b>1–2 weeks</b></div>
+      <div><span>Price</span><b>$750–$2,500</b></div>
+      <div><span>Basis</span><b>Fixed</b></div>
+      <div><span>Contracting as</span><b>Doteyeso</b></div>
+      <div><span>Code</span><b>doteyeso-ops</b></div>
+    </div>
+  </div>
+  <footer>
+    <span>Doteyeso · independent build studio · 96 builds</span>
+    <span><a href="https://github.com/doteyeso-ops">GitHub</a> · <a href="mailto:doteyeso@gmail.com">Email</a></span>
+  </footer>
+</div>
+
+<script>
+const TILES=[{"n": "PS4 · linux on retail hardware", "d": "SILICON"}, {"n": "project-gp100", "d": "SILICON"}, {"n": "p100-trellis", "d": "SILICON"}, {"n": "Rx580 inference box", "d": "SILICON"}, {"n": "deck36 cyberdeck · R36S", "d": "HARDWARE"}, {"n": "t95 tv-box salvage", "d": "HARDWARE"}, {"n": "Echo Dot re-voice · 2016", "d": "HARDWARE"}, {"n": "P100 duct + shroud", "d": "HARDWARE"}, {"n": "MacroDeck · pcb + case", "d": "HARDWARE"}, {"n": "SensorBackpack", "d": "HARDWARE"}, {"n": "Radeon R5 bracket", "d": "HARDWARE"}, {"n": "caprigo", "d": "AGENTS"}, {"n": "MasterAgent", "d": "AGENTS"}, {"n": "AgentDesignFactory", "d": "AGENTS"}, {"n": "AgentHUD", "d": "AGENTS"}, {"n": "backlog-bot", "d": "AGENTS"}, {"n": "digital brad · twin", "d": "AGENTS"}, {"n": "AIAgentSecurity", "d": "AGENTS"}, {"n": "Trainer · local fine-tune", "d": "AGENTS"}, {"n": "mcp-server-vibes-coded", "d": "PROTOCOL"}, {"n": "mcp-standalone2 · x402", "d": "PROTOCOL"}, {"n": "chunkspec · tool-call layer", "d": "PROTOCOL"}, {"n": "edi-rescue · x12 824", "d": "DATA"}, {"n": "ExitDesk · biztalk+delphi", "d": "DATA"}, {"n": "Dynamics GP sizing", "d": "DATA"}, {"n": "Remote Work · job index", "d": "DATA"}, {"n": "PerpResearch", "d": "FINANCE"}, {"n": "spy options canary", "d": "FINANCE"}, {"n": "caprigoai.com", "d": "WEB"}, {"n": "OpsBoard", "d": "WEB"}, {"n": "Atmosphere", "d": "WEB"}, {"n": "Traveller", "d": "WEB"}, {"n": "Office measure tool", "d": "WEB"}, {"n": "Websites · client builds", "d": "WEB"}, {"n": "FiveM · glb to stream", "d": "GAMES"}, {"n": "OldVegas3D", "d": "GAMES"}, {"n": "CityBuilder3D", "d": "GAMES"}, {"n": "roblox_pack", "d": "GAMES"}, {"n": "UGC maker", "d": "GAMES"}, {"n": "IMVU pipeline", "d": "GAMES"}, {"n": "azeroth · family rpg", "d": "GAMES"}, {"n": "Roms · gamecube", "d": "GAMES"}, {"n": "watchcount scanner", "d": "COMMERCE"}, {"n": "RightClickSold", "d": "COMMERCE"}, {"n": "flip-pipeline", "d": "COMMERCE"}, {"n": "EtsyShelfScan", "d": "COMMERCE"}, {"n": "ResellerMorningBrief", "d": "COMMERCE"}, {"n": "Store · asset factory", "d": "COMMERCE"}, {"n": "Fivrr listings", "d": "COMMERCE"}, {"n": "FaceOff", "d": "CV"}, {"n": "VisionAssistant", "d": "CV"}, {"n": "YouTube pipeline", "d": "MEDIA"}, {"n": "Parametric CAD · 23 models", "d": "CAD"}, {"n": "Aquarium suite · 6 designs", "d": "CAD"}, {"n": "BenchBloom", "d": "CAD"}, {"n": "PocketSkeleton", "d": "CAD"}, {"n": "CanCrusher family", "d": "CAD"}, {"n": "PianoLearner · midi", "d": "TOOLS"}, {"n": "Million$Manifestation", "d": "WRITING"}, {"n": "field-notes", "d": "WRITING"}];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WILD = new Set(["PS4 · linux on retail hardware","deck36","project-gp100","Rx580","p100-trellis","EchoDotHousing","mips","t95","caprigo","mcp-server-vibes-coded"]);
+const field = document.getElementById('field');
+const stage = document.getElementById('stage');
+const overlay = document.getElementById('overlay');
+const caption = document.getElementById('caption');
+
+let tiles = [];
+let cols = 12, rows = 8, tw = 90, th = 56, boxX=0, boxY=0;
+let vw = innerWidth, vh = innerHeight;
+
+function seedRandom(i){ const x = Math.sin((i+0.37)*127.1)*43758.5453; return x - Math.floor(x); }
+
+function build(){
+  field.innerHTML='';
+  tiles = [];
+  vw = innerWidth; vh = innerHeight;
+  const narrow = vw < 640;
+  const order = {};
+  const sorted = TILES.slice().sort((a,b)=> a.d===b.d ? a.n.localeCompare(b.n) : a.d.localeCompare(b.d));
+  const list = narrow ? sorted.slice(0,48) : sorted;
+  cols = narrow ? 6 : (vw < 1000 ? 9 : 12);
+  rows = Math.ceil(list.length / cols);
+
+  const boxW = Math.min(vw - 48, 1080);
+  const boxH = vh * 0.74;
+  tw = Math.floor(Math.min(boxW / cols, boxH / rows));
+  th = Math.max(28, Math.floor(tw * 0.70));
+  boxX = (vw - tw*cols) / 2;
+  boxY = vh*0.5 - (th*rows)/2;
+
+  list.forEach((t,i)=>{
+    const el = document.createElement('div');
+    el.className = 'tile' + (WILD.has(t.n) ? ' wild' : '');
+    el.innerHTML = `<b>${t.n.replace(/</g,'&lt;')}</b><i>${t.d}</i>`;
+    el.style.width = tw-4+'px';
+    el.style.height = th-4+'px';
+    el.title = t.n + ' — ' + t.d;
+    field.appendChild(el);
+
+    const sx = seedRandom(i*3.1) * (vw-140);
+    const sy = seedRandom(i*7.7) * (vh-90);
+    const rot = (seedRandom(i*11.3)-0.5) * 26;
+    const phase = seedRandom(i*5.5) * Math.PI*2;
+    const amp = 6 + seedRandom(i*13.9)*18;
+    const spd = 0.00016 + seedRandom(i*17.3)*0.00022;
+
+    const gx = boxX + (i%cols) * tw;
+    const gy = boxY + Math.floor(i/cols) * th;
+
+    tiles.push({el, sx, sy, rot, phase, amp, spd, gx, gy, i});
+  });
+}
+
+let px = -999, py = -999;
+addEventListener('mousemove', e=>{ px = e.clientX; py = e.clientY; }, {passive:true});
+
+function progress(){
+  const r = document.getElementById('pinWrap').getBoundingClientRect();
+  const total = r.height - vh;
+  return total <= 0 ? 0 : Math.max(0, Math.min(1, (-r.top) / total));
+}
+const ease = t => t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+
+let raf = null;
+
+function paint(p, time){
+  const e = ease(Math.min(1, p*1.25));
+  for(const o of tiles){
+    const drift = (1-e);
+    let x = o.sx + Math.sin(time*o.spd + o.phase) * o.amp * drift;
+    let y = o.sy + Math.cos(time*o.spd*1.3 + o.phase) * o.amp * drift;
+
+    if(drift > 0.02){
+      const dx = x + tw/2 - px, dy = y + th/2 - py;
+      const d = Math.hypot(dx,dy);
+      if(d < 210 && d > 0.1){
+        const f = (1 - d/210) * 26 * drift;
+        x += (dx/d)*f; y += (dy/d)*f;
+      }
+    }
+    const cx = x + (o.gx - x) * e;
+    const cy = y + (o.gy - y) * e;
+    const rot = o.rot * (1-e);
+    o.el.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg)`;
+    o.el.style.opacity = (0.62 + 0.38*e).toFixed(3);
+  }
+  const fade = Math.max(0, 1 - p*2.1);
+  overlay.style.opacity = fade.toFixed(3);
+  overlay.style.transform = `translateY(${(-p*40).toFixed(1)}px)`;
+  overlay.style.visibility = fade < 0.02 ? 'hidden' : 'visible';
+  caption.style.opacity = p > 0.55 ? '1' : '0';
+}
+
+function frame(t){ paint(progress(), t || 0); raf = requestAnimationFrame(frame); }
+
+build();
+paint(0, 0);
+
+/* rebuild only on a real width change — a rebuild on every resize event
+   causes a layout loop when the scrollbar toggles */
+let lastW = innerWidth, rebuildTimer = null;
+addEventListener('resize', ()=>{
+  if(Math.abs(innerWidth - lastW) < 90) return;
+  lastW = innerWidth;
+  clearTimeout(rebuildTimer);
+  rebuildTimer = setTimeout(()=>{ build(); paint(progress(), 0); }, 140);
+});
+
+if(REDUCE){
+  for(const o of tiles){
+    o.el.style.transform = `translate3d(${o.gx}px,${o.gy}px,0)`;
+    o.el.style.opacity = 1;
+  }
+} else {
+  raf = requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
